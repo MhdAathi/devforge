@@ -9,6 +9,7 @@ Non-negotiable for every project. If a task conflicts with these rules, stop and
 - Only variables prefixed `NEXT_PUBLIC_` reach the browser. Never put a secret, token, or private key in one.
 - Keep server-only code out of the client bundle (`import "server-only"` in modules that read secrets).
 - Never log, print, or return secrets, tokens, passwords, or full request headers. Redact them in error output.
+- Log through one server-side logger that redacts secrets and personal data and records request id, route and status, never bodies. Audit-log sensitive admin and data-changing actions (who, what, when, target) to an append-only record.
 - Never read or output the contents of `.env*`, keys, or credential files unless the user explicitly asks.
 - If a secret is committed or leaked: rotate it immediately, then remove it from history. Deleting the file is not enough.
 
@@ -38,6 +39,8 @@ Non-negotiable for every project. If a task conflicts with these rules, stop and
 - Protect state-changing requests from CSRF (Server Actions do this by default. For Route Handlers use SameSite cookies and an origin check or token).
 - CORS: allow specific origins only. Never `*` with credentials.
 - Verify webhook signatures before processing.
+- Every outbound call has a timeout and a retry limit with backoff. Writes that must happen once (payment, booking, stock, email) are idempotent and run in one transaction with a unique constraint or lock that rejects a duplicate or conflicting write.
+- Never fetch a user-supplied URL on the server without a host allowlist and a block on private, loopback and metadata addresses (SSRF).
 - Contact and lead forms: add a honeypot or bot protection and validate server-side.
 
 ## Authentication and authorisation
@@ -77,5 +80,6 @@ Non-negotiable for every project. If a task conflicts with these rules, stop and
 - Collect the minimum personal data needed. State why in the privacy policy.
 - Corporate sites in the UK/EU: cookie consent before non-essential analytics or marketing scripts.
 - Never log personal data, payment data, or auth credentials.
+- Passing technical checks is not legal compliance. Escalate health, finance and children's data to the client's legal or specialist adviser.
 - Define retention and deletion for each kind of personal data, and disclose third-party processors and trackers in the privacy policy.
 - Publish privacy, terms and refund or cancellation information where the site collects data or takes payments. Record font, image and library licences in `architecture.md`.

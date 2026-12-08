@@ -158,3 +158,15 @@ body {
     display: none;
   }
 }
+
+/* Device safe areas (notches, home bar) and a simple print version. Print rules are for pages people print. */
+body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media print {
+  header, nav, footer { display: none; }
+  body { background: Canvas; color: CanvasText; padding: 0; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; }
+}

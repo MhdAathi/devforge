@@ -8,7 +8,7 @@ Tested with Claude Code 2.1.332. Source of truth stays in DevForge; the plugin i
 | Part | Count | Notes |
 |---|---|---|
 | Agents | 7 | `devforge:project-manager`, `ui-ux-designer`, `frontend-developer`, `backend-developer`, `qa-engineer`, `code-reviewer`, `seo-specialist`. Same tools, models, skills and instructions as in DevForge |
-| Skills | 9 + `start` | the nine DevForge skills, unchanged apart from path rewrites (the pinned `copywriting` skill is byte-identical), plus `start`. `/devforge:deployment` is still user-triggered only (`disable-model-invocation: true`) |
+| Skills | 10 + `start` | the ten DevForge skills, unchanged apart from path rewrites (the pinned `copywriting` skill is byte-identical), plus `start`. `/devforge:deployment` is still user-triggered only (`disable-model-invocation: true`) |
 | Hook | 1 | `protect-records.sh` (PreToolUse on Write, Edit, NotebookEdit, Bash), registered by the plugin |
 | Documents | | rules, workflow, QA and deployment documents, and both templates, shipped read-only |
 
@@ -37,7 +37,7 @@ Remove with `claude plugin uninstall devforge` and `claude plugin marketplace re
 
 ## Tests
 `python3 -I documentation/workflow/test-plugin-live.py [--installed]` runs real sessions in throwaway client folders (about 20 short Haiku sessions, a few cents). It checks that:
-- all 7 agents and 9 skills load, and the session's folder is the client folder;
+- all 7 agents and 10 skills load, and the session's folder is the client folder;
 - `start` loads the rules from the plugin, reads the client's records, and stops in a DevForge-shaped folder;
 - an agent works in the client folder (pwd, writes), sees its preloaded skills and the substituted plugin path;
 - the project manager can spawn the other agents;

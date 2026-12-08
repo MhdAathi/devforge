@@ -35,4 +35,4 @@ Unit and integration tests need no browser, so they are cheap to run; start ther
 - A project that needs a database tests against a disposable one. Never run destructive commands against a shared or production database.
 
 ## Evidence
-Every pass in `docs/qa/report.md` names the command run and its result (for example `npx playwright test: 42 passed, 0 failed, 2026-12-03`), the checklist item ids covered, and where traces or screenshots are. A result without a command is a claim, not evidence.
+The exact block is in [production-readiness-checklist.md](production-readiness-checklist.md) section 3. Every pass in `docs/qa/report.md` names the command run and its result (for example `npx playwright test: 42 passed, 0 failed, 2026-12-03`), the checklist item ids covered, and where traces or screenshots are. A result without a command is a claim, not evidence.

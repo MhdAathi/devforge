@@ -7,7 +7,7 @@ Copy into a project and adapt; they are not part of any template. The qa-enginee
 | `project-routes.ts` | The one place to list a project's routes, protected routes, auth APIs and redirect routes | no | n/a |
 | `security-headers.spec.ts` | SEC-H1 to H4: CSP, nosniff, referrer, permissions, framing, no `X-Powered-By`, HSTS over HTTPS, no caching of authenticated APIs | **no** (request only) | **Executed** against both templates' production builds (results in the roadmap and report) |
 | `security-routes.spec.ts` | SEC-A1, SEC-P1, SEC-C2: unauthenticated access, method handling, open-redirect payloads | **no** (request only) | **Executed** against the web template's production build (unconfigured Supabase) |
-| `console-links-images.spec.ts` | B-01 to B-05: console errors, failed requests, one `h1`, broken links, images and alt text | **yes** | **Type-checked only. Not executed**: no Playwright browsers are installed here |
+| `console-links-images.spec.ts` | B-01 to B-05: console errors, failed requests, one `h1`, broken links, images and alt text | **yes** | **Executed 2026-12-08** against the corporate template's production build in Chromium only (with the two request-only specs: 20 passed). Firefox, WebKit, mobile projects and the web template are not run |
 
 ## Use
 1. `cp documentation/qa/starter-tests/* <project>/tests/e2e/` and edit `project-routes.ts`.

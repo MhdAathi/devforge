@@ -16,13 +16,13 @@ Stage 11 of the workflow in `CLAUDE.md`. Runs in the main session only, when the
 
 ## Inputs
 - `docs/plan/approvals.md` with the stage 10 final approval (G3) recorded as a row quoting the user's words. Only the main session writes that file.
-- `docs/qa/report.md`, the code-review verdict, `docs/seo/audit.md`, `.env.example`, `docs/plan/architecture.md` (environments).
+- `docs/qa/report.md`, `docs/qa/acceptance-report.md`, `docs/plan/production-profile.md`, the code-review verdict, `docs/seo/audit.md`, `.env.example`, `docs/plan/architecture.md` (environments).
 
 ## Output
 A deployment entry appended to `tasks.md`: date, mode, commit SHA, deployment URL, checks run, approvals given, rollback target.
 
 ## Workflow
-0. **Gate.** Stop and explain if the G3 row is missing from `approvals.md` (a note in `tasks.md` does not count), if QA has open blocking bugs, or if the review verdict is "changes required".
+0. **Gate.** Stop and explain if the G3 row is missing from `approvals.md` (a note in `tasks.md` does not count), if QA has open blocking bugs, if `docs/qa/acceptance-report.md` is missing, has a claim without evidence, or lists an open critical or high finding without a written G3 exception, or if the review verdict is "changes required".
 1. **Read-only state check.**
    - `git status`, the current branch, the remote.
    - Whether `.vercel/project.json` or `.vercel/repo.json` exists, and that the linked project is *this* client's.

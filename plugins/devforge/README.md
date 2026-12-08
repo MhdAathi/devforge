@@ -1,6 +1,6 @@
 # devforge plugin (DevForge)
 
-Seven agents, nine skills, the gated workflow and the guardrails of DevForge (AI-Powered Development System), packaged to run in **the client folder you have open**, not in the DevForge repository.
+Seven agents, ten skills, the gated workflow and the guardrails of DevForge (AI-Powered Development System), packaged to run in **the client folder you have open**, not in the DevForge repository.
 
 Run `/devforge:start` first in every session. How it is built, tested and what it cannot enforce: `documentation/workflow/plugin.md` in the DevForge repository.
 

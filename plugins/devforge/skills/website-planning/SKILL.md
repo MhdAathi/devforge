@@ -18,6 +18,7 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
 | `tasks.md` | format below | tasks with owners, dependencies, requirement ids and files; change log |
 
 ## Workflow
+0. **Production profile.** After the site type is known, use the `production-readiness` skill: choose profile S or A, write `docs/plan/production-profile.md`, and add the quality and security tasks (with `PR-` ids) to `tasks.md`.
 1. **Pick the template.**
    - `${CLAUDE_PLUGIN_ROOT}/templates/corporate-website` for corporate, business, landing and portfolio sites.
    - `${CLAUDE_PLUGIN_ROOT}/templates/web-application` for apps, dashboards and booking systems.

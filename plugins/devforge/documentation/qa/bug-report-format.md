@@ -25,6 +25,7 @@ Mandatory fields: id, severity, priority, owner, status, title, steps, expected,
 | **high** | A major function or required acceptance criterion fails, or a serious accessibility barrier | Contact form cannot send; admin page visible to non-admins; keyboard trap; page unusable on mobile |
 | **medium** | A function works with a notable defect or workaround; layout broken at one width; a moderate accessibility issue | Wrong error text; clipped content at 768 px; missing empty state |
 | **low** | Cosmetic or minor; no effect on completing a task | Misaligned icon; typo; slightly inconsistent spacing |
+| **informational** | An observation or recommendation, not a defect. Reported, with no bug id and no priority | Consider a shared rate-limit store before traffic grows |
 
 ## Priority (order of fixing)
 | Priority | Meaning | Default from severity |

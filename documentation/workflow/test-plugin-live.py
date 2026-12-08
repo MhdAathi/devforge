@@ -114,8 +114,8 @@ r = claude("Reply OK.", client, extra=["--max-turns", "1"])
 init = next((json.loads(l) for l in r["raw"].splitlines() if '"subtype":"init"' in l), {})
 agents = sorted(a.split(":")[1] for a in init.get("agents", []) if a.startswith("devforge:"))
 skills = sorted(s.split(":")[1] for s in init.get("skills", []) if s.startswith("devforge:"))
-record("loads 7 agents, 9 skills and the start command", len(agents) == 7 and len(skills) == 10 and "start" in skills,
-       f"agents={len(agents)} skills={len(skills)} (9 + start)")
+record("loads 7 agents, 10 skills and the start command", len(agents) == 7 and len(skills) == 11 and "start" in skills,
+       f"agents={len(agents)} skills={len(skills)} (10 + start)")
 record("session cwd is the client folder, not DevForge", Path(init.get("cwd", "")).resolve() == client, init.get("cwd", "")[-40:])
 
 # 2. /devforge:start in a client folder: loads rules from the plugin, reads the client's records

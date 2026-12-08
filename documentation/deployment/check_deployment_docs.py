@@ -25,7 +25,7 @@ all_docs = "\n".join(docs.values())
 
 # A. Restrictions
 check("A1 /deployment is user-invoked only", "disable-model-invocation: true" in skill)
-check("A2 /deployment skill file unchanged", hashlib.sha256(skill.encode()).hexdigest() == "4f019b603655ebae2a55bed09b546a34c28b376a7fde75c53a60e23e8a1dcb3c")
+check("A2 /deployment skill file unchanged", hashlib.sha256(skill.encode()).hexdigest() == "50daf7b9e8f99ef28750ad3ebc52d214d56e83913b46e67fdc2a6573138aa12c")
 check("A3 no agent preloads deployment or has the Skill tool", all("deployment" not in a["skills"] and not re.search(r"\bSkill\b", a["tools"]) for a in agents.values()))
 bash_agents = {n for n, a in agents.items() if re.search(r"\bBash\b", a["tools"])}
 check("A4 exactly four agents have Bash", bash_agents == {"frontend-developer", "backend-developer", "qa-engineer", "code-reviewer"}, str(bash_agents))
@@ -48,9 +48,9 @@ for p in settings:
     cfg = json.loads(read(p))
     cmds = [h.get("command", "") for ev in cfg.get("hooks", {}).values() for m in ev for h in m.get("hooks", [])]
     allow = cfg.get("permissions", {}).get("allow", [])
-    if any(not c.endswith("protect-records.sh") for c in cmds) or any(re.search(r"vercel|git push|npm publish|\bdeploy\b", r) for r in allow):
+    if any(not (c.endswith("protect-records.sh") or c.endswith("plan-pdf.py")) for c in cmds) or any(re.search(r"vercel|git push|npm publish|\bdeploy\b", r) for r in allow):
         bad_settings.append(p.name)
-check("A12 settings run only the record-protection hook and never allow deploy, push or publish commands", not bad_settings, str(bad_settings))
+check("A12 settings run only the record-protection and PDF hooks and never allow deploy, push or publish commands", not bad_settings, str(bad_settings))
 ci = read(D / "templates/ci.yml")
 ci_code = "\n".join(l for l in ci.splitlines() if not l.lstrip().startswith("#"))  # comments may explain the rules
 check("A13 CI template never deploys or reads secrets", not re.search(r"vercel|deploy|secrets\.|pull_request_target|workflow_dispatch|environment:|id-token", ci_code, re.I))

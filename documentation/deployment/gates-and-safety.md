@@ -7,7 +7,7 @@ Only **you** can approve. The main session records an approval **only after you 
 |---|---|---|
 | **G1** Approval to build | Scope, architecture, design | Writing code on feature branches and opening PRs. Nothing else. |
 | **G2** Major scope change | A change to a page, feature, integration, role, data model, hosting or cost | Branches, PRs and tasks for that change. A PR labelled `scope-change` is not merged without it. |
-| **G3** Final approval | The build, at a named commit, after a verified QA pass and the readiness checklist | The right to start `/deployment`. It is not permission to deploy by itself. |
+| **G3** Final approval | The build, at a named commit, after a verified QA pass, the readiness checklist and the customer acceptance report (`docs/qa/acceptance-report.md`) | The right to start `/deployment`. It is not permission to deploy by itself. |
 | **G4** Preview deployment | The release-candidate preview made by `/deployment` | One preview deployment of the approved commit |
 | **G5** Production deployment | Production, **separately** from G4 | `vercel promote` of the verified staged deployment (or the production deploy method the project uses). A preview approval, or the word `production` in the command, is not G5. |
 Approvals cover the named commit or document version only. If the code or scope changes afterwards, the gate for the change is asked again.

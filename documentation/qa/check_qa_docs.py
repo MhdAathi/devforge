@@ -16,7 +16,7 @@ def check(name, ok, detail=""):
     (passes if ok else fails).append(name + (f": {detail}" if detail and not ok else ""))
 
 # 1. every document the README promises exists
-for name in ("test-strategy.md", "testing-checklist.md", "security-checklist.md", "bug-report-format.md", "qa-approval-checklist.md", "rules-checklist.md"):
+for name in ("test-strategy.md", "testing-checklist.md", "security-checklist.md", "bug-report-format.md", "qa-approval-checklist.md", "rules-checklist.md", "production-readiness-checklist.md", "acceptance-report-template.md"):
     check(f"1 document exists: {name}", name in docs)
 
 # 2. required topics are all covered (A to F of the brief)
@@ -55,6 +55,21 @@ rc = docs.get("rules-checklist.md", "")
 for rf in sorted((R / ".claude/rules").glob("*.md")):
     check(f"3d rules checklist covers {rf.name}", rf.name in rc)
 check("3d qa-engineer and responsive-testing require the rules checklist", "rules-checklist.md" in read(R / ".claude/agents/qa-engineer.md") and "rules-checklist.md" in read(R / ".claude/skills/responsive-testing/SKILL.md"))
+
+# 3e. production-readiness catalogue: unique ids, six columns, valid severity and owner, profile template and report template agree
+cat = read(R / ".claude/skills/production-readiness/references/requirements.md")
+rows = [ln.split("|")[1:-1] for ln in cat.splitlines() if re.match(r"\| PR-[A-Z]+-\d\d ", ln)]
+ids = [r[0].strip() for r in rows]
+check("3e catalogue ids are unique", len(ids) == len(set(ids)), str([i for i in ids if ids.count(i) > 1]))
+check("3e catalogue has at least 30 requirements", len(ids) >= 30, str(len(ids)))
+check("3e every catalogue row has six columns, a severity and an owner", all(len(r) == 6 and r[5].strip() in ("critical", "high", "medium", "low") and r[4].strip() for r in rows))
+tpl = read(R / ".claude/skills/production-readiness/assets/production-profile-template.md")
+check("3e profile template covers every catalogue area", all(f"PR-{a}-" in tpl for a in sorted({i.split("-")[1] for i in ids})))
+ar = docs.get("acceptance-report-template.md", "")
+check("3e acceptance report defines the six statuses", all(t in ar for t in ("Implemented", "Tested and passed", "Not tested", "Not applicable", "Client responsibility", "Requires external configuration")))
+check("3e acceptance report has an executive summary, a technical appendix and the banned-claim rule", "Executive summary" in ar and "Technical appendix" in ar and "100% secure" in ar)
+check("3e bug format defines informational", "| **informational**" in docs["bug-report-format.md"])
+check("3e production checklist points at the catalogue and the evidence block", "requirements.md" in docs.get("production-readiness-checklist.md", "") and "Evidence block" in docs.get("production-readiness-checklist.md", ""))
 
 # 4. security checklist covers each section of security-rules.md
 rules = read(R / ".claude/rules/security-rules.md")
@@ -96,7 +111,7 @@ for f in specs:
 check("8 no fixed waits in starter specs", "waitForTimeout" not in "\n".join(specs.values()))
 check("8 no hard-coded credentials in starter specs", not re.search(r"(password|secret|token)\s*[:=]\s*['\"][^'\"]{6,}", "\n".join(specs.values()), re.I))
 check("8 specs import only project-routes or Playwright", all(set(re.findall(r"from \"([^\"]+)\"", t)) <= {"@playwright/test", "./project-routes"} for t in specs.values()))
-check("8 browser spec is labelled not executed", re.search(r"console-links-images.spec.ts.*Not executed", readme.replace("\n", " ") + readme, re.S) is not None)
+check("8 browser spec status is stated with its date and scope (executed, or not executed)", re.search(r"console-links-images.spec.ts.*(Executed \d{4}-\d{2}-\d{2}.*Chromium only|Not executed)", readme.replace("\n", " "), re.S) is not None)
 
 # 9. agent and workflow wiring
 qa = read(R / ".claude/agents/qa-engineer.md")

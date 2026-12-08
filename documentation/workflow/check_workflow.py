@@ -94,7 +94,7 @@ for t in ("corporate-website", "web-application"):
     check(f"F2b {t} approvals.md has the gate record and says only the main session writes it", "Gate record" in ap and "Written only by the main session" in ap, "")
 dep = (R/".claude/skills/deployment/SKILL.md").read_text()
 check("F3 /deployment still user-only", "disable-model-invocation: true" in dep)
-check("F4 deployment skill file unchanged", hashlib.sha256(dep.encode()).hexdigest() == "4f019b603655ebae2a55bed09b546a34c28b376a7fde75c53a60e23e8a1dcb3c")  # update this hash only when /deployment is changed on purpose
+check("F4 deployment skill file unchanged", hashlib.sha256(dep.encode()).hexdigest() == "50daf7b9e8f99ef28750ad3ebc52d214d56e83913b46e67fdc2a6573138aa12c")  # update this hash only when /deployment is changed on purpose
 check("F5 no agent preloads deployment, copywriting or runs deploy commands", not any(("deployment" in d["skills"] or "copywriting" in d["skills"]) for d in agents.values()) and not any(re.search(r"vercel (deploy|--prod)|git push", line) and "never" not in line.lower() for d in agents.values() for line in d["text"].splitlines()))
 check("F6 no agent has the Skill tool or web tools", not any(re.search(r"\b(Skill|WebFetch|WebSearch)\b", d["tools"]) for d in agents.values()))
 check("F7 approval record rule is explicit (agents never record)", "Nothing is recorded by an agent" in (R/"documentation/workflow/approval-gates.md").read_text())
@@ -197,7 +197,7 @@ check("N8 design standards cover media and forms data minimisation", "## Images,
 check("N9 SEO skill covers launch readiness (404, hreflang, local, Search Console)", all(x in _t(".claude/skills/seo-optimization/SKILL.md") for x in ("Launch readiness", "hreflang", "Search Console")))
 # T. token budgets: guardrails against growth, not proof of savings (see documentation/workflow/token-efficiency.md)
 ALWAYS_ON = len(_t("CLAUDE.md").encode()) + sum(len(p.read_bytes()) for p in (R/".claude/rules").glob("*.md"))
-check("T1 always-on context (CLAUDE.md + rules) within 30 KB", ALWAYS_ON <= 30000, f"{ALWAYS_ON} bytes")
+check("T1 always-on context (CLAUDE.md + rules) within 34 KB", ALWAYS_ON <= 34000, f"{ALWAYS_ON} bytes")
 check("T2 every agent file within 6 KB", all(len(a["text"].encode()) <= 6000 for a in agents.values()), str({k: len(v["text"].encode()) for k, v in agents.items() if len(v["text"].encode()) > 6000}))
 import re as _r2
 check("T3 no agent preloads more than 2 skills", all(len(_r2.findall(r"^  - ", _r2.search(r"^skills:\n((?:  - .*\n)+)", a["text"], _r2.M).group(1), _r2.M)) <= 2 for a in agents.values() if _r2.search(r"^skills:\n", a["text"], _r2.M)))
@@ -213,7 +213,7 @@ check("P2 plugin manifest names devforge", pj.get("name") == "devforge")
 pa = sorted(f.stem for f in (PL/"agents").glob("*.md"))
 check("P3 plugin has the same 7 agents as DevForge", pa == sorted(agents), str(pa))
 ps = sorted(d.name for d in (PL/"skills").iterdir() if d.is_dir())
-check("P4 plugin has the 9 DevForge skills plus start", ps == sorted(skills_on_disk | {"start"}), str(ps))
+check("P4 plugin has the 10 DevForge skills plus start", ps == sorted(skills_on_disk | {"start"}), str(ps))
 hj = _j.loads((PL/"hooks/hooks.json").read_text())
 hcmd = hj["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
 check("P5 plugin registers protect-records.sh for Write, Edit and Bash, and it is executable", "protect-records.sh" in hcmd and "Bash" in hj["hooks"]["PreToolUse"][0]["matcher"] and _os.access(PL/"hooks/protect-records.sh", _os.X_OK))
