@@ -13,6 +13,7 @@ A project **passes QA** only when every item below is true and someone other tha
 - [ ] `docs/qa/report.md` exists and cites the commit tested
 - [ ] Every acceptance criterion in `requirements.md` maps to a test or a recorded manual check, with its result
 - [ ] The [testing checklist](testing-checklist.md) and [security checklist](security-checklist.md) are complete: every item is pass, fail with a bug id, n/a with a reason, or manual with how
+- [ ] The [rules checklist](rules-checklist.md) is complete: every `RUL-` item has a result with evidence, and no ▲ item is failing
 - [ ] `docs/qa/bugs.md` lists every bug with all mandatory fields and a current summary table
 
 ## 2. Verified by someone else (the verifier runs these)

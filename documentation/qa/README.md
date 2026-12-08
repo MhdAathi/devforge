@@ -7,6 +7,7 @@ Reusable quality assurance for every project, used at stages 7d, 8 and 9 of the 
 | [test-strategy.md](test-strategy.md) | What to test at which level (unit, integration, end-to-end, responsive, API and forms, regression) and with what |
 | [testing-checklist.md](testing-checklist.md) | Browser, responsive, form, state and accessibility checks (items `B-`, `R-`, `F-`, `S-` states, `A-`) |
 | [security-checklist.md](security-checklist.md) | Security checks of the built app and its repository (items `SEC-`) |
+| [rules-checklist.md](rules-checklist.md) | Stage 8 re-check that the project follows every file in `.claude/rules/` and has the required records (items `RUL-`) |
 | [bug-report-format.md](bug-report-format.md) | How to record, rank, assign, fix, retest and close bugs |
 | [qa-approval-checklist.md](qa-approval-checklist.md) | The checklist a project must complete to pass QA, and what blocks it |
 | [starter-tests/](starter-tests/) | Playwright starter specs the qa-engineer copies into a project's `tests/e2e/` |

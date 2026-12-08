@@ -43,7 +43,8 @@ Stage 8 of the workflow in `CLAUDE.md`. QA proves behaviour and reports defects.
 5b. **Check motion and interaction** on routes that animate, scroll smoothly or use a carousel, chart or canvas, with `references/motion-and-performance.md`: reduced motion, layout shift, smoothness, interaction responsiveness, interruptibility, keyboard use, unnecessary motion, fallbacks and third-party requests. Run them in the desktop, tablet and mobile projects.
 6. **Test forms.** Cover empty submit, invalid values, a valid submit, a server error (mocked with `page.route`), double-submit prevention, and focus moving to the first error.
 7. **Run:** `npx playwright test`. Re-run failures once, to separate flaky tests from real bugs. A test that only sometimes passes is a bug in the test or the app; never just retry it until it passes.
-8. **Report.**
+8. **Re-check the rules.** Work through `documentation/qa/rules-checklist.md` (project records, coding, design and security rules, with the `SEC-` items for security). Every item gets a result and evidence. Each failure is a bug for the owning agent.
+9. **Report.**
    - Write `report.md` and `bugs.md`.
    - Retest fixed bugs and close or reopen them.
 
@@ -54,6 +55,7 @@ Stage 8 of the workflow in `CLAUDE.md`. QA proves behaviour and reports defects.
 - [ ] axe shows no serious or critical violations. Moderate ones are listed.
 - [ ] The manual accessibility checklist is recorded in the report.
 - [ ] Animated routes pass the motion and performance checks, or each failure is a bug with an owner.
+- [ ] Every `RUL-` item in the rules checklist has a result with evidence; open ▲ failures are listed at the top of the report.
 - [ ] Nothing ran against production. No secrets in tests or fixtures.
 
 ## Not in scope yet

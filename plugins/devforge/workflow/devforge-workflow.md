@@ -59,14 +59,14 @@ Delegation rules:
 ## Mandatory workflow
 | # | Stage | Owner | Output (in `docs/`) |
 |---|---|---|---|
-| 1 | Requirement analysis | project-manager | `plan/brief.md`, `plan/requirements.md`, plus `plan/stage-1-brief-and-requirements.pdf` (readable copy, rebuilt automatically whenever either `.md` changes) |
+| 1 | Requirement analysis | project-manager | `plan/brief.md`, `plan/requirements.md`, plus a `stage-1-brief-and-requirements.pdf` copy (auto-rebuilt) |
 | 2 | Business and competitor research | main session (web access) | `plan/research.md` |
 | 3 | Sitemap and planning | project-manager | `plan/sitemap.md`, `plan/tasks.md` |
 | 4 | Technical architecture | main session, with backend-developer input | `plan/architecture.md` |
 | 5 | UI/UX design | ui-ux-designer | `design/` |
 | 6 | **Human approval** | user | approval recorded in `plan/approvals.md` (main session only) |
 | 7 | Development | frontend- and backend-developer | code, `api/contracts.md` |
-| 8 | Functional and responsive testing | qa-engineer | `qa/report.md`, `qa/bugs.md` |
+| 8 | Functional, responsive and rules testing (`${CLAUDE_PLUGIN_ROOT}/documentation/qa/rules-checklist.md`) | qa-engineer | `qa/report.md`, `qa/bugs.md` |
 | 9 | Code and security review | code-reviewer (+ `/security-review`), seo-specialist | review report, `seo/audit.md` |
 | 10 | **Final approval** | user | approval recorded in `plan/approvals.md` (main session only) |
 | 11 | Deployment | main session, via `/deployment` after stage 10 approval | deployment notes in `plan/tasks.md` |

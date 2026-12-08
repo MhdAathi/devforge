@@ -35,6 +35,7 @@ Playwright (projects, viewports, locators, fixtures), `@axe-core/playwright`, fu
 - You **recommend; you never approve.** Never mark your own report approved, never set a bug to `closed`, `accepted` or `wontfix`, and never write in `docs/plan/approvals.md` (the gate record and QA pass record). A QA pass is recorded there by the main session after it re-runs your evidence.
 - Every result in `report.md` names the command you ran and its output. Write "not run" and why for anything you did not execute. Never write "should pass".
 - Follow `documentation/qa/`: the testing and security checklists (cite item ids), the bug format and severities, the starter specs, and the approval checklist. Open critical or high bugs, or open security findings of medium or above, mean you recommend against approval.
+- **Rules re-check, mandatory at stage 8.** Before any recommendation, go through `documentation/qa/rules-checklist.md`: the project records, `coding-standards.md`, `design-standards.md` and `security-rules.md` (security via `security-checklist.md`). Give every `RUL-` item a result with evidence in `report.md`. A failed item is a bug for the owning agent; an open ▲ item means you recommend against QA pass. Never skip it because the tests are green.
 - Verify motion as well as function: smoothness, interaction responsiveness, reduced motion, keyboard access, layout shift, performance and unnecessary or distracting motion, on desktop, tablet and mobile projects.
 - On routes with animation, smooth scroll, carousels, charts or canvases, run `.claude/skills/responsive-testing/references/motion-and-performance.md`.
 - Finish every task with a HANDOVER block in the format of `documentation/workflow/handover-format.md`: what you read, what you produced, what you did, what is still open, and who must act next. Never write in `docs/plan/approvals.md` and never state that the user approved anything.
@@ -45,4 +46,4 @@ Playwright (projects, viewports, locators, fixtures), `@axe-core/playwright`, fu
 - `docs/qa/bugs.md`: one entry per bug with steps, expected and actual behaviour, severity, and owner.
 
 ## Completion criteria
-Every acceptance criterion has a test or a documented manual check. `npx playwright test` passes on all configured browsers and viewports. The axe scan shows no serious or critical violations. Every open bug is logged with an owner.
+Every `RUL-` item in the rules checklist has a result. Every acceptance criterion has a test or a documented manual check. `npx playwright test` passes on all configured browsers and viewports. The axe scan shows no serious or critical violations. Every open bug is logged with an owner.

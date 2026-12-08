@@ -16,7 +16,7 @@ def check(name, ok, detail=""):
     (passes if ok else fails).append(name + (f": {detail}" if detail and not ok else ""))
 
 # 1. every document the README promises exists
-for name in ("test-strategy.md", "testing-checklist.md", "security-checklist.md", "bug-report-format.md", "qa-approval-checklist.md"):
+for name in ("test-strategy.md", "testing-checklist.md", "security-checklist.md", "bug-report-format.md", "qa-approval-checklist.md", "rules-checklist.md"):
     check(f"1 document exists: {name}", name in docs)
 
 # 2. required topics are all covered (A to F of the brief)
@@ -49,6 +49,12 @@ ranges_ok = {c for c in cited if c in defined}
 missing = sorted(c for c in cited if c not in defined and not re.match(r"SEC-[A-Z]\d+$", c) is None or (c not in defined and c[0] in "BRFAG"))
 check("3b every cited id exists", not missing, str(missing))
 check("3c at least 60 checklist items", len(defined) >= 60, str(len(defined)))
+
+# 3d. the rules checklist covers every file in .claude/rules/ and the QA agent and skill require it
+rc = docs.get("rules-checklist.md", "")
+for rf in sorted((R / ".claude/rules").glob("*.md")):
+    check(f"3d rules checklist covers {rf.name}", rf.name in rc)
+check("3d qa-engineer and responsive-testing require the rules checklist", "rules-checklist.md" in read(R / ".claude/agents/qa-engineer.md") and "rules-checklist.md" in read(R / ".claude/skills/responsive-testing/SKILL.md"))
 
 # 4. security checklist covers each section of security-rules.md
 rules = read(R / ".claude/rules/security-rules.md")
