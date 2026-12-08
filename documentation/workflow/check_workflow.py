@@ -219,6 +219,9 @@ hcmd = hj["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
 check("P5 plugin registers protect-records.sh for Write, Edit and Bash, and it is executable", "protect-records.sh" in hcmd and "Bash" in hj["hooks"]["PreToolUse"][0]["matcher"] and _os.access(PL/"hooks/protect-records.sh", _os.X_OK))
 check("P6 plugin hook is identical to the DevForge hook", (PL/"hooks/protect-records.sh").read_bytes() == (R/".claude/hooks/protect-records.sh").read_bytes())
 ptext = {f.stem: f.read_text() for f in (PL/"agents").glob("*.md")}
+check("P8 stage 1 PDF hook is registered in settings and the plugin, and the plugin copy is identical",
+      "plan-pdf.py" in st.read_text() and "plan-pdf.py" in (PL/"hooks/hooks.json").read_text()
+      and (PL/"hooks/plan-pdf.py").read_bytes() == (R/".claude/hooks/plan-pdf.py").read_bytes())
 check("P7 no plugin agent uses frontmatter that plugins ignore (hooks, permissionMode, mcpServers)", not any(re.search(r"^(hooks|permissionMode|mcpServers):", t.split("---")[1], re.M) for t in ptext.values()))
 check("P8 project-manager allowlist names the namespaced agents", "Agent(devforge:ui-ux-designer" in ptext["project-manager"] and "Agent(ui-ux-designer" not in ptext["project-manager"])
 check("P9 no plugin agent may write into the plugin folder", not any("Write only to" in l and "CLAUDE_PLUGIN_ROOT" in l for t in ptext.values() for l in t.splitlines()))

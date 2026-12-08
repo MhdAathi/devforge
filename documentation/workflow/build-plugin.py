@@ -108,6 +108,7 @@ def build(dest):
     # hook
     (dest / "hooks").mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / ".claude/hooks/protect-records.sh", dest / "hooks/protect-records.sh")
+    shutil.copy2(ROOT / ".claude/hooks/plan-pdf.py", dest / "hooks/plan-pdf.py")
     # documents the agents and skills point to
     for name in DOC_FILES:
         out = dest / "documentation" / name

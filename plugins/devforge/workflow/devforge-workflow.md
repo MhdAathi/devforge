@@ -59,7 +59,7 @@ Delegation rules:
 ## Mandatory workflow
 | # | Stage | Owner | Output (in `docs/`) |
 |---|---|---|---|
-| 1 | Requirement analysis | project-manager | `plan/brief.md`, `plan/requirements.md` |
+| 1 | Requirement analysis | project-manager | `plan/brief.md`, `plan/requirements.md`, plus `plan/stage-1-brief-and-requirements.pdf` (readable copy, rebuilt automatically whenever either `.md` changes) |
 | 2 | Business and competitor research | main session (web access) | `plan/research.md` |
 | 3 | Sitemap and planning | project-manager | `plan/sitemap.md`, `plan/tasks.md` |
 | 4 | Technical architecture | main session, with backend-developer input | `plan/architecture.md` |

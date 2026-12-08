@@ -17,6 +17,7 @@ Stages 1–2 of the workflow in `CLAUDE.md`. Every later stage reads these files
 | `brief.md` | `assets/brief-template.md` |
 | `requirements.md` | `assets/requirements-template.md` |
 | `research.md` | step 7 format |
+| `stage-1-brief-and-requirements.pdf` | generated from the two files above, never edited by hand |
 
 ## Workflow
 1. **Extract facts.** List what the client actually said. Keep their own words for goals, constraints and priorities.
@@ -38,7 +39,8 @@ Stages 1–2 of the workflow in `CLAUDE.md`. Every later stage reads these files
    - Then audience and market notes.
    - Cite a source you actually opened for every claim; label anything else an assumption.
    - Research needs web access. If the current agent has none, hand this step to the main session.
-8. **Hand off.** Report the files written, the assumptions to confirm and the open questions. Discovery output is a draft until the human approval at stage 6.
+8. **Make the PDF.** When `brief.md` and `requirements.md` are final, the PostToolUse hook `plan-pdf.py` has already written `stage-1-brief-and-requirements.pdf` next to them, and it rebuilds it after every later edit of either file. Check the PDF exists. If the hook reported a missing tool (it needs pandoc and a Chromium-based browser), tell the user what to install, then run `python3 -I <hook folder>/plan-pdf.py docs/plan`. Never edit the PDF by hand.
+9. **Hand off.** Report the files written, the assumptions to confirm and the open questions. Discovery output is a draft until the human approval at stage 6.
 
 ## Project type cheatsheet
 | Type | Usually needs | Usually out of scope |
@@ -56,6 +58,7 @@ Stages 1–2 of the workflow in `CLAUDE.md`. Every later stage reads these files
 - [ ] Out of scope names the obvious adjacent requests (extra pages, languages, ongoing content, maintenance).
 - [ ] Every claim in `research.md` has a source.
 - [ ] Only this client's material was used.
+- [ ] `stage-1-brief-and-requirements.pdf` exists and is newer than both `.md` files.
 
 ## Report (10 lines or fewer)
 Files written · project type · P0 count · assumptions to confirm · open questions.

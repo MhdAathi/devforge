@@ -23,7 +23,7 @@ Subagents cannot start other subagents. So by default **the main session dispatc
 ## Stage playbook
 | # | Stage | Who | Skills | Reads | Writes (`docs/`) | Exit check |
 |---|---|---|---|---|---|---|
-| 1 | Discovery and requirements | PM (main session with you for the questions) | client-discovery | your brief, any existing site | `plan/brief.md`, `plan/requirements.md` | Every requirement is testable; open questions listed |
+| 1 | Discovery and requirements | PM (main session with you for the questions) | client-discovery | your brief, any existing site | `plan/brief.md`, `plan/requirements.md`, `plan/stage-1-brief-and-requirements.pdf` | Every requirement is testable; open questions listed; PDF exists and matches the `.md` files |
 | 2 | Business and competitor research | main session (web access) | none | brief | `plan/research.md` | Sources cited; nothing assumed |
 | 2b | Page copy (optional, when the client has none) | main session | `/copywriting` | brief, research | `plan/copy.md` | Every claim has evidence or is marked as missing |
 | 3 | Sitemap and planning | PM | website-planning | brief, requirements, research | `plan/sitemap.md`, `plan/tasks.md` (stage 1 to 6 tasks) | Every page and feature traces to a requirement; template chosen |
