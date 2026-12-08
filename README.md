@@ -12,13 +12,63 @@ You keep DevForge in one place and use it on any number of client projects. Each
 
 > **Status:** DevForge passes all of its own checks and is ready for a controlled pilot. It has **not yet been run end to end on a real client project**, and parts of the QA and deployment workflow have never run against real services. See [Roadmap](#roadmap-and-status).
 
+## Installation
+
+DevForge is a **plugin for Claude Code**. Install it once and it works in every folder you open, including your clients' folders.
+
+**You need:** Claude Code **2.1.325 or newer** (check with `claude --version`) and a Claude account. Sign in by running `claude` once.
+
+### Choose one option
+
+**Option A. Install straight from GitHub** (easiest for a new computer)
+```bash
+claude plugin marketplace add MhdAathi/devforge
+claude plugin install devforge@devforge --scope user
+```
+
+**Option B. Install from a folder you cloned** (use this if you want to read or edit DevForge)
+```bash
+git clone https://github.com/MhdAathi/devforge.git
+cd devforge
+claude plugin marketplace add "$(pwd)"
+claude plugin install devforge@devforge --scope user
+```
+With Option B the plugin runs from that folder, so do not move or delete it. Updating it is `git pull`, then `/reload-plugins`.
+
+Use only one option on a computer. Both use the name `devforge`.
+
+### Check that it works
+1. Open Claude Code in any folder, or restart it.
+2. Type `/devforge:start`. If the command appears, DevForge is installed.
+3. Optional, in a terminal: `claude plugin list` should show `devforge@devforge` as enabled.
+
+*Verified on macOS, Claude Code 2.1.332, with Option B.* **Not yet tested:** Option A on a second computer, and Windows.
+
+### Remove the plugin
+```bash
+claude plugin uninstall devforge
+claude plugin marketplace remove devforge
+```
+
+### Older installs (website-factory)
+Earlier versions used the plugin name `website-factory` and the repository name `ai-website-factory` (GitHub redirects the old URL). Commands change from `/website-factory:*` to `/devforge:*`. In your existing clone:
+```bash
+claude plugin uninstall website-factory@website-factory
+claude plugin marketplace remove website-factory
+git remote set-url origin https://github.com/MhdAathi/devforge.git
+git pull
+claude plugin marketplace add "$(pwd)"
+claude plugin install devforge@devforge --scope user
+```
+Then restart any open Claude Code window. The plugin steps were run this way on macOS. `git pull` on an old clone was not tested. The Impeccable cache moved to `~/.cache/devforge/`; the old `~/.cache/ai-website-factory/` can be deleted.
+
 ## Contents
-1. [Why use DevForge?](#why-use-devforge)
-2. [What can you build?](#what-can-you-build)
-3. [What's included](#whats-included)
-4. [How it works](#how-it-works)
-5. [Prerequisites](#prerequisites)
-6. [Installation](#installation)
+1. [Installation](#installation)
+2. [Why use DevForge?](#why-use-devforge)
+3. [What can you build?](#what-can-you-build)
+4. [What's included](#whats-included)
+5. [How it works](#how-it-works)
+6. [Prerequisites](#prerequisites)
 7. [Starting DevForge](#starting-devforge)
 8. [Your first website project](#your-first-website-project)
 9. [Example prompts](#example-prompts)
@@ -132,63 +182,6 @@ Fixes found in stages 8 and 9 go back to the owning agent, and the stage is repe
 
 ### Optional
 VS Code with the Claude Code extension is the recommended editor, but not required. DevForge is tested on **macOS**. Windows is not tested (see [Troubleshooting](#troubleshooting)).
-
-## Installation
-> **Names.** The product, the GitHub repository (`MhdAathi/devforge`), the plugin (`devforge`) and its commands (`/devforge:start`, `/devforge:deployment`) all use the name DevForge. Older installations of this project used the plugin name `website-factory`; see [Upgrading from website-factory](#upgrading-from-website-factory).
-
-DevForge has two parts: the **source repository** (this one) and the **plugin** that you install into your own Claude Code. Cloning the repository does **not** install the plugin. You never build client websites inside this repository.
-
-**1. Install Claude Code** and sign in. Follow the [official setup guide](https://docs.claude.com/en/docs/claude-code/setup) for your system, then check:
-```bash
-claude --version      # must print 2.1.325 or newer
-```
-
-**2. Clone DevForge.** Any location works. This example uses `~/Documents`:
-```bash
-cd ~/Documents
-git clone https://github.com/MhdAathi/devforge.git
-cd devforge
-```
-
-**3. Register DevForge as a plugin marketplace.** Run this from inside the cloned folder. It adds a marketplace named `devforge` from the local path:
-```bash
-claude plugin marketplace add "$(pwd)"
-```
-On Windows PowerShell, use `claude plugin marketplace add "$PWD"` (untested, see Troubleshooting).
-
-**4. Install the plugin** for your user, so it is available in every folder:
-```bash
-claude plugin install devforge@devforge --scope user
-```
-The plugin loads from the cloned folder in place. If you move or delete the clone, the plugin stops working. If you pull new changes, restart Claude Code (or run `/reload-plugins`).
-
-**5. Verify it loaded.**
-- In a terminal: `claude plugin list` should show `devforge@devforge`, version `0.1.0`, scope `user`, status enabled. *(Verified.)*
-- In a new Claude Code session in any folder, the seven `devforge:*` agents and the commands `/devforge:start` and `/devforge:deployment` (plus the other skills) should be available. *(Verified by reading the session's agent and command lists.)*
-- Optional, by eye: type `/devforge:` to see the command list, and run `/agents` to see the agents. *(Not tested: these screens were not inspected.)*
-
-Verified on macOS with Claude Code 2.1.332, installing from a local path. Installing from a fresh clone on a second machine, and installing straight from the GitHub repository instead of a local path, are **not tested**.
-
-**6. Optional: run DevForge's own checks** from the repository folder (see [Checking DevForge itself](#checking-devforge-itself)).
-
-### Upgrading from website-factory
-Earlier versions used the plugin name `website-factory` and the repository name `ai-website-factory` (GitHub redirects the old URL). Commands change from `/website-factory:*` to `/devforge:*`. In your existing clone:
-```bash
-claude plugin uninstall website-factory@website-factory
-claude plugin marketplace remove website-factory
-git remote set-url origin https://github.com/MhdAathi/devforge.git
-git pull
-claude plugin marketplace add "$(pwd)"
-claude plugin install devforge@devforge --scope user
-```
-Then restart any open Claude Code window. The plugin steps were run this way on macOS. `git pull` on an old clone was not tested. The Impeccable cache moved to `~/.cache/devforge/`; the old `~/.cache/ai-website-factory/` can be deleted.
-
-### Removing the plugin
-To remove the plugin later:
-```bash
-claude plugin uninstall devforge
-claude plugin marketplace remove devforge
-```
 
 ## Starting DevForge
 Always start from the **client project folder**, never from the DevForge repository.
@@ -305,8 +298,8 @@ Details: [`documentation/workflow/README.md`](documentation/workflow/README.md).
 ## Troubleshooting
 | Problem | What to try |
 |---|---|
-| **Plugin not appearing** | Run `claude plugin list`. If missing, repeat steps 3 and 4 of the installation. Restart Claude Code or run `/reload-plugins` |
-| **`/devforge:start` is unavailable** | The plugin is not installed or not enabled: `claude plugin enable devforge`. Check the clone still exists at the path you registered |
+| **Plugin not appearing** | Run `claude plugin list`. If missing, run the two install commands for your option again. Restart Claude Code or run `/reload-plugins` |
+| **`/devforge:start` is unavailable** | The plugin is not installed or not enabled: `claude plugin enable devforge`. With Option B, check the clone folder still exists |
 | **Agents not loading** | Run `/agents`. If the `devforge:*` agents are missing, restart Claude Code and re-check `claude --version` |
 | **Skills not loading** | Type `/devforge:` and look for the ten skills. |
 | **Outdated or wrong Claude Code** | `claude --version` must be 2.1.325 or newer. An old global install on your `PATH` (we saw 2.1.3) fails with model errors and ignores plugin hooks. Update it, or run the VS Code extension's binary instead |
