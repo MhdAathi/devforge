@@ -4,11 +4,11 @@
 
 From project requirements to production-ready software.
 
-DevForge is an AI-powered development system that coordinates specialised AI agents, reusable skills, and structured workflows to build professional software projects. It is a reusable, agent-based system built on [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). It packages seven specialist agents, nine skills, coding, design and security rules, two starter templates and a gated approval workflow, so a project moves from client requirements through design, development, testing, security, SEO and deployment in a consistent, reviewable way. Today its templates and guidance focus on client websites and web applications.
+DevForge is an AI-powered development system that coordinates specialised AI agents, reusable skills, and structured workflows to build professional software projects. It is a reusable, agent-based system built on [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). It packages seven specialist agents, ten skills, coding, design and security rules and a gated approval workflow, so a project moves from client requirements through design, development, testing, security, SEO and deployment in a consistent, reviewable way. It starts each project fresh rather than from a template, and its guidance focuses on client websites and web applications.
 
 You keep DevForge in one place and use it on any number of client projects. Each client project lives in its own folder and its own Git repository.
 
-![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-devforge%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-9-informational) ![licence](https://img.shields.io/badge/licence-MIT-green)
+![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-devforge%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-10-informational) ![licence](https://img.shields.io/badge/licence-MIT-green)
 
 > **Status:** DevForge passes all of its own checks and is ready for a controlled pilot. It has **not yet been run end to end on a real client project**, and parts of the QA and deployment workflow have never run against real services. See [Roadmap](#roadmap-and-status).
 
@@ -87,13 +87,20 @@ Then restart any open Claude Code window. The plugin steps were run this way on 
 - **Reusable skills.** Step-by-step procedures for discovery, planning, UI/UX, Next.js, backend, testing, SEO, copywriting and deployment.
 - **Consistent standards.** One set of coding, design (including motion and accessibility) and security rules applies to every project.
 - **Quality checks.** Validators, a QA framework and starter Playwright tests catch inconsistencies early.
-- **Reusable templates.** A corporate website and a full-stack web application, both built on pinned versions.
+- **Fresh scaffolding per project.** No starter templates to inherit from. Each project gets only the stack its brief needs, with the agents building it stage by stage.
 - **Controlled deployment.** Nothing ships without your approval, and production needs its own separate confirmation.
+
+### What DevForge is for, and what it is not
+- **For:** someone who can describe what the client needs and approve each stage, in plain language. DevForge turns those answers into plans, design specs, code, tests and a written report, one stage at a time. You say yes, or ask for a change, before the next stage starts.
+- **Not a one-click website generator.** It needs Claude Code, a terminal, Git and Node.js, and it needs a developer for accounts, hosting, domains and the final security review.
+- **Security:** the rules and checks reduce common risks. They do not make a site secure or compliant. Get an independent review before launch, and do not treat a passing check as a certificate.
+- **Design:** the design rules steer away from generic "AI-looking" layouts. Quality still depends on your review and the client's real content.
+- **Cost and tokens:** DevForge is built to keep token use low (small agent handovers, skills loaded on demand, no repeated research). This has **not been measured** on a real project yet.
 
 AI assistance reduces repetitive work. It does **not** guarantee bug-free or production-ready software. You review the plans, results and every approval gate.
 
 ## What can you build?
-DevForge adapts to the project type. It ships two starters (a corporate website and a web application), and its planning guidance covers these types:
+DevForge adapts to the project type. Its planning guidance covers these types:
 
 | Type | Typical shape |
 |---|---|
@@ -120,7 +127,7 @@ The actual features always depend on each project's requirements. The guidance p
 | `code-reviewer` | sonnet | Read-only review of quality, security and performance |
 | `seo-specialist` | haiku | Metadata, structured data, sitemap, semantic HTML and Lighthouse reports |
 
-### Nine skills
+### Ten skills
 | Skill | Purpose |
 |---|---|
 | `client-discovery` | Turns a client request into a brief, requirements and research |
@@ -131,6 +138,7 @@ The actual features always depend on each project's requirements. The guidance p
 | `responsive-testing` | Playwright tests for function, responsiveness, accessibility and motion |
 | `seo-optimization` | Metadata, JSON-LD, sitemap, robots and Lighthouse |
 | `copywriting` | On-demand page copy (a pinned third-party skill, kept unmodified) |
+| `production-readiness` | Chooses which security, reliability, performance, accessibility and privacy requirements apply, then tracks them with evidence |
 | `deployment` | Preview and production deployment. **You type it; Claude never starts it on its own** |
 
 ### Other components
@@ -323,6 +331,7 @@ devforge/                  the DevForge repository
 │   ├── agent-workflow.md      stage playbook, ownership map, handover formats
 │   ├── workflow/              approval gates, checkers, plugin build and tests
 │   ├── qa/                    QA strategy, checklists, starter Playwright tests
+│   ├── workflow/project-files/ starting tasks, approvals, production profile and project CLAUDE.md
 │   ├── deployment/            GitHub and Vercel workflow, rollback, handover
 │   └── roadmap.md             progress and open items
 └── projects/                  local only and ignored by Git: client projects are separate repositories
