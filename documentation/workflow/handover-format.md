@@ -5,7 +5,7 @@ Two short blocks carry all agent-to-agent communication: the **task brief** (mai
 ## Task brief (sent when starting an agent)
 ```
 TASK <id>: <title>                         (id from docs/plan/tasks.md, for example T-014)
-Project: projects/<client>/   Stage: <n>   Template: corporate-website | web-application
+Project: projects/<client>/   Stage: <n>   Type: <site type>
 Read first: <file paths only, in order>
 Do: <one to five bullets, outcome not method>
 You may change: <file paths or globs from the ownership map>

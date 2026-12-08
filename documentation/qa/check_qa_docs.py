@@ -124,8 +124,7 @@ check("9e approval gates readiness requires the verified QA pass", "QA pass reco
 check("9f project-manager does not accept QA on the agent's word", "QA as passed on the qa-engineer's word" in read(R / ".claude/agents/project-manager.md"))
 check("9g tests/** is qa-owned in the ownership map", re.search(r"qa-engineer:.*tests/\*\*", wf) is not None)
 check("9h QA pass is not recorded in the user's Gate record", "never written in the Gate record" in docs["qa-approval-checklist.md"])
-for t in ("corporate-website", "web-application"):
-    check(f"9i {t} tasks.md still has the stage 8 row", re.search(r"^\| 8 \|", read(R / f"templates/{t}/docs/plan/tasks.md"), re.M) is not None)
+check("9i project-files tasks.md still has the stage 8 row", re.search(r"^\| 8 \|", read(R / "documentation/workflow/project-files/tasks.md"), re.M) is not None)
 
 # 10. honesty: nothing claims browser or database results that were not produced
 check("10a docs state browser checks need installed browsers", "not yet executed" in all_docs or "not executed" in all_docs)

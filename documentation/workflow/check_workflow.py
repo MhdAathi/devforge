@@ -1,7 +1,7 @@
-"""Consistency check for the agent workflow: agents, skills, rules, ownership map, gates, templates.
+"""Consistency check for the agent workflow: agents, skills, rules, ownership map, gates, project files.
 Standard library only. Run from anywhere: python3 -I documentation/workflow/check_workflow.py
 The skill size check lives elsewhere; this one checks the workflow documents against the agent files,
-CLAUDE.md, the two templates and the deployment skill. Exit code 1 means a failure."""
+CLAUDE.md, the project files and the deployment skill. Exit code 1 means a failure."""
 import re, sys, hashlib, fnmatch
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]  # DevForge root
@@ -40,7 +40,7 @@ claude_stages = {int(n): s.strip() for n, s in re.findall(r"^\| (\d+) \| ([^|]+)
 doc_stages = {int(n) for n in re.findall(r"^\| (\d+)[a-z]? \|", doc, re.M)}  # 7a to 7d count as stage 7
 check("C1 doc covers CLAUDE.md stages 1-11", set(claude_stages) <= doc_stages and len(claude_stages) == 11, f"{set(claude_stages)-doc_stages}")
 check("C2 gates at 6 and 10 in both", "Human approval" in claude_stages[6] and "Final approval" in claude_stages[10] and "Gate G1" in doc and "Gate G3" in doc)
-# D. ownership map resolves every template file to exactly one owner
+# D. ownership map: owners are real agents
 block = re.search(r"```ownership\n(.*?)```", doc, re.S).group(1)
 rules = []
 for line in block.strip().splitlines():
@@ -65,17 +65,6 @@ def owner_of(path):
     if not hits: return None, []
     hits.sort(reverse=True); top = [h for h in hits if h[0] == hits[0][0]]
     return (top[0][2] if len({h[2] for h in top}) == 1 else "AMBIGUOUS"), hits
-unowned, ambiguous, counts = [], [], {}
-for t in ("corporate-website", "web-application"):
-    base = R/"templates"/t
-    for f in base.rglob("*"):
-        if not f.is_file() or f.name == ".DS_Store" or "node_modules" in f.parts: continue
-        rel = f.relative_to(base).as_posix()
-        o, _ = owner_of(rel); counts[o] = counts.get(o, 0) + 1
-        if o is None: unowned.append(f"{t}/{rel}")
-        elif o == "AMBIGUOUS": ambiguous.append(f"{t}/{rel}")
-check("D2 every template file has an owner", not unowned, f"{len(unowned)} unowned e.g. {unowned[:4]}")
-check("D3 no template file has two equal owners", not ambiguous, f"{ambiguous[:4]}")
 # E. agent files agree with the map and the rules
 fe, be, seo, qa, pm = (agents[a]["text"] for a in ("frontend-developer","backend-developer","seo-specialist","qa-engineer","project-manager"))
 check("E1 frontend file excludes Server Action files", "actions.ts" in fe)
@@ -85,13 +74,13 @@ check("E4 qa tests the 4 required widths (design rules and responsive-testing sk
 check("E5 PM file gates scope changes", re.search(r"scope change", pm, re.I) is not None and "G2" in pm)
 check("E6 PM file points to the workflow doc", "agent-workflow.md" in pm)
 check("E7 every ownership claim line points at the map", all("agent-workflow.md" in agents[a]["text"] for a in ("frontend-developer","backend-developer","seo-specialist")))
-# F. gates, templates, deployment
-for t in ("corporate-website", "web-application"):
-    tt = (R/"templates"/t/"docs/plan/tasks.md").read_text()
-    check(f"F1 {t} tasks.md has 11 stages", len(re.findall(r"^\| (?:[1-9]|10|11) \|", tt, re.M)) == 11)
-    check(f"F2 {t} tasks.md has task table and change log, and no gate record", all(h in tt for h in ("Change log", "| ID |")) and "Gate record" not in tt, "")
-    ap = (R/"templates"/t/"docs/plan/approvals.md").read_text()
-    check(f"F2b {t} approvals.md has the gate record and says only the main session writes it", "Gate record" in ap and "Written only by the main session" in ap, "")
+# F. gates, project files, deployment
+PF = R/"documentation/workflow/project-files"
+tt = (PF/"tasks.md").read_text()
+check("F1 project-files tasks.md has 11 stages", len(re.findall(r"^\| (?:[1-9]|10|11) \|", tt, re.M)) == 11)
+check("F2 project-files tasks.md has task table and change log, and no gate record", all(h in tt for h in ("Change log", "| ID |")) and "Gate record" not in tt, "")
+ap = (PF/"approvals.md").read_text()
+check("F2b project-files approvals.md has the gate record and says only the main session writes it", "Gate record" in ap and "Written only by the main session" in ap, "")
 dep = (R/".claude/skills/deployment/SKILL.md").read_text()
 check("F3 /deployment still user-only", "disable-model-invocation: true" in dep)
 check("F4 deployment skill file unchanged", hashlib.sha256(dep.encode()).hexdigest() == "50daf7b9e8f99ef28750ad3ebc52d214d56e83913b46e67fdc2a6573138aa12c")  # update this hash only when /deployment is changed on purpose
@@ -150,11 +139,6 @@ LIBS = ["shadcn", "Base UI", "Radix", "React Aria", "Magic UI", "React Bits", "A
 missing = [l for l in LIBS if l not in cat]
 check("L3 catalogue covers every evaluated library", not missing, str(missing))
 check("L4 catalogue keeps tiers, an Avoid list and the copy-in review checklist", all(x in cat for x in ("P1", "P2", "P3", "## Avoid", "Copy-in review checklist")))
-TEMPLATE_DEPS = {"corporate-website": {"next", "react", "react-dom", "server-only", "zod"},
-                 "web-application": {"@supabase/ssr", "@supabase/supabase-js", "next", "react", "react-dom", "server-only", "zod"}}
-for t, want in TEMPLATE_DEPS.items():
-    have = set(_j.loads((R/"templates"/t/"package.json").read_text())["dependencies"]) if "_j" in dir() else set(__import__("json").loads((R/"templates"/t/"package.json").read_text())["dependencies"])
-    check(f"L5 {t} template gained no runtime dependency (catalogue libraries are per project)", have == want, str(sorted(have ^ want)))
 check("L6 architecture template has a Libraries section", "## Libraries" in (R/".claude/skills/website-planning/assets/architecture-template.md").read_text())
 
 # M. motion and interaction principles (19) in design standards, skills and agents
@@ -234,5 +218,4 @@ check("P14 plugin ships no settings.json (a plugin cannot enforce permission rul
 
 print(f"PASS {len(passes)}   FAIL {len(fails)}")
 for x in fails: print("  FAIL", x)
-print("owner counts:", counts)
 sys.exit(1 if fails else 0)

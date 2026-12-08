@@ -87,7 +87,7 @@ The actual features always depend on each project's requirements. The guidance p
 - **Root instructions:** [`CLAUDE.md`](CLAUDE.md) holds the workflow, the agent table, the approval rules and client isolation.
 - **Rules:** [`.claude/rules/`](.claude/rules/) has coding, design and security standards. The security rules are non-negotiable.
 - **Reference documents:** [`documentation/`](documentation/) covers the agent workflow, approval gates, QA framework, deployment and GitHub workflow, and an audit and roadmap.
-- **Templates:** [`templates/corporate-website/`](templates/corporate-website/) and [`templates/web-application/`](templates/web-application/).
+- **Project files:** [`documentation/workflow/project-files/`](documentation/workflow/project-files/) holds the starting `tasks.md`, `approvals.md`, production profile and project `CLAUDE.md`. There are no starter website templates; each project is scaffolded fresh.
 - **Guardrails:** `.claude/settings.json` (permission rules) and a hook that stops agents from writing approval records.
 - **Validation:** Python checkers and shell tests under `documentation/`.
 - **Plugin:** [`plugins/devforge/`](plugins/devforge/) packages all of the above so it runs in a client folder, with the `/devforge:start` command.
@@ -125,7 +125,7 @@ Fixes found in stages 8 and 9 go back to the owning agent, and the stage is repe
 ### Needed when you build a project
 | Need | Notes |
 |---|---|
-| **Node.js 22** and **npm** | The web application template requires Node 22 or newer. The corporate template requires 20.9 or newer |
+| **Node.js 22** and **npm** | For the projects you build (Next.js 16 needs a current Node) |
 | **A GitHub account** | When a client project gets its own remote repository |
 | **A Vercel account** | Only for deploying through `/devforge:deployment` |
 | **A Supabase project** | Only for projects with a database or accounts |
@@ -196,7 +196,6 @@ Always start from the **client project folder**, never from the DevForge reposit
 ```
 /devforge:start
 ```
-Optionally name a template: `/devforge:start corporate-website` or `/devforge:start web-application`.
 
 What it does:
 1. Checks that the open folder is a client folder. If you opened the DevForge repository, it tells you to open the client folder instead, and stops.
@@ -309,7 +308,7 @@ Details: [`documentation/workflow/README.md`](documentation/workflow/README.md).
 | **Plugin not appearing** | Run `claude plugin list`. If missing, repeat steps 3 and 4 of the installation. Restart Claude Code or run `/reload-plugins` |
 | **`/devforge:start` is unavailable** | The plugin is not installed or not enabled: `claude plugin enable devforge`. Check the clone still exists at the path you registered |
 | **Agents not loading** | Run `/agents`. If the `devforge:*` agents are missing, restart Claude Code and re-check `claude --version` |
-| **Skills not loading** | Type `/devforge:` and look for the nine skills. |
+| **Skills not loading** | Type `/devforge:` and look for the ten skills. |
 | **Outdated or wrong Claude Code** | `claude --version` must be 2.1.325 or newer. An old global install on your `PATH` (we saw 2.1.3) fails with model errors and ignores plugin hooks. Update it, or run the VS Code extension's binary instead |
 | **Permission prompts for plugin files** | Accept the read-only rule `/devforge:start` offers, or answer each prompt. Declining the permission rules leaves only the hook and the agents' instructions as guardrails |
 | **Client folder not recognised** | `/devforge:start` stops if it sees `.claude/agents` and `documentation/workflow` (you opened the DevForge repository). Open the client folder. The hook only acts in folders that have `docs/plan/`, which `/devforge:start` creates |
@@ -321,15 +320,12 @@ devforge/                  the DevForge repository
 ├── CLAUDE.md                  root instructions: workflow, agents, approvals, client isolation
 ├── .claude/
 │   ├── agents/                the seven agent definitions
-│   ├── skills/                the nine skills, with references, assets and evals
+│   ├── skills/                the ten skills, with references, assets and evals
 │   ├── rules/                 coding, design and security standards
 │   ├── hooks/                 protect-records.sh (guards approval records)
 │   └── settings.json          permission rules for working in DevForge itself
 ├── .claude-plugin/            marketplace.json, so DevForge can be installed as a plugin
 ├── plugins/devforge/   the generated plugin (never edit by hand)
-├── templates/
-│   ├── corporate-website/     Next.js starter for brochure and business sites
-│   └── web-application/       Next.js + Supabase starter for apps and dashboards
 ├── documentation/
 │   ├── agent-workflow.md      stage playbook, ownership map, handover formats
 │   ├── workflow/              approval gates, checkers, plugin build and tests
@@ -344,8 +340,7 @@ The plugin is generated from the sources above by `documentation/workflow/build-
 The detailed list is in [`documentation/roadmap.md`](documentation/roadmap.md), with the latest readiness audit in [`documentation/stage-8-audit.md`](documentation/stage-8-audit.md).
 
 **Done**
-- Workspace, seven agents, root rules and the nine skills, all passing the validator.
-- Both starter templates, built on pinned versions with lockfiles. Lint, type-check and production build pass, and `npm audit` reported no vulnerabilities at the last check.
+- Workspace, seven agents, root rules and the ten skills, all passing the validator.
 - Workflow, approval gates G1 to G5, QA framework, and GitHub and Vercel deployment documents.
 - Permission rules and the approval-record hook, tested offline and live on Claude Code 2.1.332.
 - The `devforge` plugin with `/devforge:start`, tested live in throwaway client folders.
@@ -355,7 +350,6 @@ The detailed list is in [`documentation/roadmap.md`](documentation/roadmap.md), 
 - The workflow has not run end to end on a real client project. This is the next step (a pilot).
 - Browser and device tests have not been run on a real project, and the Supabase migration, authentication flow and two-user authorisation test have never run against a real database.
 - `/devforge:deployment`, Vercel staged production, rollback and CI have never run against real services.
-- Contact-form email delivery must be chosen per project, because the template sends no email in production.
 
 Treat the current state as ready for a **controlled pilot**, not yet for regular client projects.
 
@@ -370,6 +364,6 @@ DevForge is released under the [MIT licence](LICENSE), Copyright (c) 2026 MhdAat
 - `.claude/skills/copywriting/` (and its copy in the plugin) is a pinned, unmodified third-party skill by Corey Haines, [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills), under its own MIT licence. Its `LICENSE` file stays in that folder.
 - Libraries named in the catalogue and installed in client projects (Next.js, React, Tailwind, Supabase and so on) are not part of this repository and are governed by their own licences, which the [library catalogue](.claude/skills/ui-ux-design/references/library-catalogue.md) records.
 - Tools described in `documentation/external-tools/` (for example Impeccable, Apache-2.0) are fetched at run time and not stored here.
-- Websites you build from the templates are yours. Each client site sets its own copyright notice, licence and terms.
+- Websites you build with DevForge are yours. Each client site sets its own copyright notice, licence and terms.
 
 There is no contribution guide yet. Issues and pull requests are welcome on GitHub, but nothing is promised about response times.

@@ -50,5 +50,5 @@ Lint, type-check and build pass. Every endpoint validates its input and enforces
 
 ## Plugin mode
 You run inside the user's client project: the open folder is the project root and client documents are in `./docs/`. Where a document says `projects/<client>/`, read it as the open folder.
-Documents shipped with this plugin are under `${CLAUDE_PLUGIN_ROOT}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${CLAUDE_PLUGIN_ROOT}/documentation/...`, `${CLAUDE_PLUGIN_ROOT}/templates/...` or `${CLAUDE_PLUGIN_ROOT}/skills/...`.
+Documents shipped with this plugin are under `${CLAUDE_PLUGIN_ROOT}`. A path written `documentation/...` or `.claude/skills/...` inside any document means `${CLAUDE_PLUGIN_ROOT}/documentation/...` or `${CLAUDE_PLUGIN_ROOT}/skills/...`.
 Before you start, read the DevForge rules for your work: `${CLAUDE_PLUGIN_ROOT}/rules/coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/rules/security-rules.md`. Never write in the plugin folder.

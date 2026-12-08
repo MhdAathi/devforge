@@ -9,7 +9,6 @@ This workspace builds professional websites and full-stack web applications for 
 .claude/agents/      specialist subagents (their own instructions live there)
 .claude/rules/       coding, design, and security rules (loaded automatically)
 projects/<client>/   one self-contained project per client
-templates/           starter references: corporate-website, web-application
 documentation/       DevForge-level docs (processes, decisions), never client data
 ```
 
@@ -27,7 +26,7 @@ Pick only what each project needs, and classify the site type first with `.claud
 - Web apps, dashboards, and booking systems: add PostgreSQL/Supabase, auth, and Server Actions or Route Handlers.
 - Motion: only when the design calls for more than CSS transitions.
 - Add shadcn/ui components one at a time, as they're needed.
-- Every other frontend library comes from `.claude/skills/ui-ux-design/references/library-catalogue.md` (tiers, licences, measured sizes). Templates stay lean: nothing is preinstalled.
+- Every other frontend library comes from `.claude/skills/ui-ux-design/references/library-catalogue.md` (tiers, licences, measured sizes). There are no starter templates: each project is scaffolded fresh and adds only what its brief needs.
 
 ## Agent team
 | Agent | Model | Use for |
@@ -81,7 +80,7 @@ Delegation rules:
 
 ## Client isolation
 - Every client lives only in `projects/<client>/`, with its own docs, `.env`, git repository, and dependencies.
-- Never copy code, credentials, content, or requirements between clients. Shared patterns go into `templates/` in generic form.
+- Never copy code, credentials, content, or requirements between clients. Shared patterns go into `documentation/` or a skill in generic form.
 - Project-specific decisions go in `projects/<client>/CLAUDE.md`, which loads when working in that folder. It overrides defaults here, but never the security rules.
 - Required docs for every project: brief, requirements, architecture, design system, progress (`plan/tasks.md`), and test results (`qa/report.md`).
 

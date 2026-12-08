@@ -2,7 +2,6 @@
 name: start
 description: Start or resume a DevForge build in the folder that is open now. Checks that this is a client folder and not the DevForge repository, loads the DevForge rules and workflow, offers to create the docs/plan records and the permission rules, and reports the stage and the next step. Run it once at the start of every session.
 disable-model-invocation: true
-argument-hint: "[corporate-website | web-application]"
 ---
 
 # Start a DevForge session
@@ -31,14 +30,14 @@ In those files, read `projects/<client>/` as the open folder. Client docs live i
 ## 3. Check the records
 Look for `docs/plan/approvals.md` and `docs/plan/tasks.md`.
 - Both exist: read them and go to step 5.
-- Missing: ask the user which template fits (`$ARGUMENTS` may already say: `corporate-website` or `web-application`). After the user answers, copy only these files from `${CLAUDE_PLUGIN_ROOT}/templates/<chosen>/docs/plan/` into `./docs/plan/`: `tasks.md`, `approvals.md`. Never overwrite a file that exists. Do not copy application code unless the user asks.
+- Missing: copy only `tasks.md`, `approvals.md` and `production-profile.md` from `${CLAUDE_PLUGIN_ROOT}/documentation/workflow/project-files/` into `./docs/plan/` (ask first). Never overwrite a file that exists. Do not create application code unless the user asks.
 
 ## 4. Check the permission rules
 A plugin cannot ship permission rules, so the project needs its own. Read `./.claude/settings.json` if it exists.
 - It already denies `sudo` and `npm publish`, asks before `git push`, and allows reading the plugin folder (see below): nothing to do.
 - Otherwise show the user what you would add and ask before changing the file. Merge, never replace:
   1. every rule in `${CLAUDE_PLUGIN_ROOT}/workflow/settings.permissions.json` (deny, ask and a short allow list);
-  2. one read-only allow rule so the agents can read the plugin's rules, documents and templates, which sit outside the open folder: `Read(/${CLAUDE_PLUGIN_ROOT}/**)` (the leading double slash marks an absolute path).
+  2. one read-only allow rule so the agents can read the plugin's rules and documents, which sit outside the open folder: `Read(/${CLAUDE_PLUGIN_ROOT}/**)` (the leading double slash marks an absolute path).
 - If the user declines, say plainly that the guardrails are then limited to the plugin's hook and the agents' instructions, and that each read of a plugin file will ask for permission.
 
 ## 5. Report and hand off

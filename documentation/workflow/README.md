@@ -7,7 +7,7 @@ Everything here lives in the repo. Nothing depends on a Claude account, a synced
 |---|---|---|
 | macOS with Python 3.9 or newer | Every checker is standard-library Python, no `pip install` | `python3 --version` |
 | Bash and Git | The enforcement tests | already on macOS (Git may prompt to install Xcode command line tools) |
-| Node 22 and npm | Only for template lint, type and build checks | `node --version` |
+| Node 22 and npm | Only for the lint, type and build checks of the projects you build | `node --version` |
 | Claude Code 2.1.325 or newer | Only for the live permission tests | `claude --version` |
 
 If `python3` is missing, run `xcode-select --install` or install Python from python.org. Nothing else is installed, and nothing is downloaded when the checks run.

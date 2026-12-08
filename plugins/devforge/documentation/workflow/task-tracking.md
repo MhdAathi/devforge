@@ -1,7 +1,7 @@
 # Task tracking format
 
-Each project has two tracking files in `projects/<client>/docs/plan/`, copied from the template:
-- **`tasks.md`**: the plan and its status. The PM owns it and agents' work is reflected in it. This is the **only task format**: the `website-planning` skill, the PM agent and the templates all use the columns below.
+Each project has two tracking files in `projects/<client>/docs/plan/`, copied from `project-files/`:
+- **`tasks.md`**: the plan and its status. The PM owns it and agents' work is reflected in it. This is the **only task format**: the `website-planning` skill, the PM agent and `project-files/tasks.md` all use the columns below.
 - **`approvals.md`**: the user's approvals and the QA verification. Only the **main session** writes it, only after the user has said yes in their own words. No agent may edit it ([permission rule and hook](permissions-and-enforcement.md)). A gate counts as met **only** if its row is in this file; a note in `tasks.md` or an agent's message never counts.
 
 A new session can resume from these two files alone.

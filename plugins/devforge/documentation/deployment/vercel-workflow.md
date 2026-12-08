@@ -25,7 +25,7 @@ Record "staged production on: yes, date" in `docs/plan/architecture.md`. `/deplo
 - **You enter secret values**, in the dashboard or at the CLI's interactive prompt. Never pass a value on the command line, and never ask an agent to.
 - **Never run `vercel env pull` or `vercel env run`**, or print `.env*` files: they put secret values on disk or in output. The deployment skill forbids it.
 - `NEXT_PUBLIC_*` values are inlined into the browser bundle **at build time** and must never hold a secret. Changing any variable affects **new** deployments only: redeploy for it to apply.
-- Project-specific settings from the templates: `NEXT_PUBLIC_SITE_URL` (set per environment to the real URL of that environment); `NEXT_PUBLIC_INDEXABLE=true` **only in Production** (every other environment stays `noindex`); for the web template, the Supabase URL and publishable key per environment and the server-only secret key (if used) in server variables only.
+- Project-specific settings (the DevForge conventions): `NEXT_PUBLIC_SITE_URL` (set per environment to the real URL of that environment); `NEXT_PUBLIC_INDEXABLE=true` **only in Production** (every other environment stays `noindex`); for a Supabase project, the Supabase URL and publishable key per environment and the server-only secret key (if used) in server variables only.
 - Changing a variable is a deployment change: note it in the PR ("names only") and `tasks.md`.
 
 ## 3. Build checks
@@ -35,7 +35,7 @@ Record "staged production on: yes, date" in `docs/plan/architecture.md`. `/deplo
 
 ## 4. Preview deployments
 - Each pull request branch gets its own preview URL. Previews are for review and QA, not for clients to rely on.
-- Preview must be `noindex`: the templates do this unless `NEXT_PUBLIC_INDEXABLE=true`, which is set only in Production. Check `robots.txt` and the page `robots` meta on the preview.
+- Preview must be `noindex`: the project must do this (for example `NEXT_PUBLIC_INDEXABLE`, true only in Production), which is set only in Production. Check `robots.txt` and the page `robots` meta on the preview.
 - Smoke-test the preview at 375, 768, 1280 and 1536 px; forms and auth use development services only.
 - The **release-candidate preview** is made inside `/deployment` and needs **G4**.
 

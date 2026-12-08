@@ -4,12 +4,11 @@
     python3 -I documentation/workflow/build-plugin.py           regenerate the plugin
     python3 -I documentation/workflow/build-plugin.py --check   exit 1 if the plugin differs from its sources
 
-Single source of truth: the agents, skills, rules, hook, workflow documents and templates stay where they are.
+Single source of truth: the agents, skills, rules, hook and workflow documents stay where they are.
 The plugin folder holds generated copies plus a few hand-written files (kept, never overwritten):
 .claude-plugin/plugin.json, hooks/hooks.json, skills/start/SKILL.md, README.md.
 
-Why the copies are rewritten: a plugin runs in the user's CLIENT folder, where `documentation/...` and
-`templates/...` do not exist. In agent and skill bodies Claude Code substitutes ${CLAUDE_PLUGIN_ROOT}, so those
+Why the copies are rewritten: a plugin runs in the user's CLIENT folder, where `documentation/...` does not exist. In agent and skill bodies Claude Code substitutes ${CLAUDE_PLUGIN_ROOT}, so those
 paths are rewritten to it. See documentation/workflow/plugin.md.
 """
 import filecmp
@@ -23,9 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN = ROOT / "plugins" / "devforge"
 HAND_WRITTEN = {".claude-plugin/plugin.json", "hooks/hooks.json", "skills/start/SKILL.md", "README.md"}
-GENERATED_DIRS = ["agents", "rules", "workflow", "documentation", "templates", "hooks", "skills"]
+GENERATED_DIRS = ["agents", "rules", "workflow", "documentation", "hooks", "skills"]
 SKIP_NAMES = {"__pycache__", "node_modules", ".next", ".DS_Store", "evals"}
-REWRITE = re.compile(r"(?<![\w./}-])(documentation|templates)/")
+REWRITE = re.compile(r"(?<![\w./}-])(documentation)/")
 # documentation shipped with the plugin (everything else, such as audits and pilots, stays in DevForge)
 DOC_FILES = ["agent-workflow.md"]
 DOC_TREES = ["workflow", "qa", "deployment"]
@@ -42,12 +41,12 @@ RULES_FOR = {  # rule files each agent must read first (CLAUDE.md and .claude/ru
 PLUGIN_NOTE = """
 ## Plugin mode
 You run inside the user's client project: the open folder is the project root and client documents are in `./docs/`. Where a document says `projects/<client>/`, read it as the open folder.
-Documents shipped with this plugin are under `${{CLAUDE_PLUGIN_ROOT}}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${{CLAUDE_PLUGIN_ROOT}}/documentation/...`, `${{CLAUDE_PLUGIN_ROOT}}/templates/...` or `${{CLAUDE_PLUGIN_ROOT}}/skills/...`.
+Documents shipped with this plugin are under `${{CLAUDE_PLUGIN_ROOT}}`. A path written `documentation/...` or `.claude/skills/...` inside any document means `${{CLAUDE_PLUGIN_ROOT}}/documentation/...` or `${{CLAUDE_PLUGIN_ROOT}}/skills/...`.
 Before you start, read the DevForge rules for your work: {rules}. Never write in the plugin folder.
 """
 WORKFLOW_NOTE = """> **Plugin mode.** This is DevForge's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
 > The open folder is the client project: read `projects/<client>/` as the open folder, `.claude/agents` and `.claude/rules` as the plugin's `agents/` and `rules/`.
-> `documentation/...` and `templates/...` live under `${CLAUDE_PLUGIN_ROOT}`. Work happens in the open folder, never in the plugin folder.
+> `documentation/...` lives under `${CLAUDE_PLUGIN_ROOT}`. Work happens in the open folder, never in the plugin folder.
 
 """
 
@@ -116,8 +115,6 @@ def build(dest):
         shutil.copy2(ROOT / "documentation" / name, out)
     for tree in DOC_TREES:
         copy_tree(ROOT / "documentation" / tree, dest / "documentation" / tree, skip=DOC_SKIP)
-    # starter templates (the agents copy docs/plan files from them)
-    copy_tree(ROOT / "templates", dest / "templates")
 
 
 def generated_files(base):

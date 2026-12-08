@@ -1,8 +1,8 @@
 # Frontend library catalogue
 
-The vetted list of UI, animation, 3D, utility and test libraries for client projects. Read it before choosing a component source, a motion approach or any new package. Nothing here is installed in the templates; each project adds only what its brief needs.
+The vetted list of UI, animation, 3D, utility and test libraries for client projects. Read it before choosing a component source, a motion approach or any new package. Nothing here is preinstalled; each project adds only what its brief needs.
 
-Checked 2026-12-01 against npm and the official sites. OGL, PixiJS, p5.js, Babylon.js and Anime.js were added 2026-12-03: versions and licences from npm, sizes measured as the minified gzip of a minimal import with esbuild (not on the Next template, so treat them as a floor and re-measure in the project). Sizes were measured on the corporate template (Next 16.4, React 19.3, Tailwind 4): the extra gzip first-load JavaScript of a route with a minimal client demo, over a baseline of 174.5 KB (React, Next and one client component).
+Checked 2026-12-01 against npm and the official sites. OGL, PixiJS, p5.js, Babylon.js and Anime.js were added 2026-12-03: versions and licences from npm, sizes measured as the minified gzip of a minimal import with esbuild (not in a Next project, so treat them as a floor and re-measure in the project). Sizes were measured in a scratch Next.js app (Next 16.4, React 19.3, Tailwind 4): the extra gzip first-load JavaScript of a route with a minimal client demo, over a baseline of 174.5 KB (React, Next and one client component).
 
 ## How to use it
 - **Tiers.** P1: use when the need appears. P2: needs a reason from the brief. P3: copy one component at a time after review. Avoid: do not add.
@@ -72,7 +72,7 @@ Start from the brief, find the row, take the first option that covers it. Tiers 
 | Lucide React 1.84 (lucide.dev) | Default icon set | P1 | ISC | +1.4 KB (one icon) | Import each icon by name |
 | Tabler Icons 3.54 (tabler.io/icons) | Icons Lucide lacks | P2 | MIT | +0.4 KB (one icon) | Never two icon sets for the same purpose |
 | Sonner 2.0 (sonner.emilkowal.ski) | Toasts in web apps | P1 (web apps) | MIT | +9.1 KB | One `<Toaster />` in the root layout |
-| Zod 4.6 (zod.dev) | Validation at every boundary | P1 | MIT | in templates | Server side first; client bundle only when a client form needs it |
+| Zod 4.6 (zod.dev) | Validation at every boundary | P1 | MIT | per project | Server side first; client bundle only when a client form needs it |
 | React Hook Form 7.92 + resolvers 7.0 (react-hook-form.com) | Complex client forms (dynamic fields, wizards) | P2 | MIT | +41.8 KB with Zod | Simple forms use Server Actions, `useActionState` and Zod |
 | Zustand 5.1 (zustand.docs.pmnd.rs) | Client state shared across distant components | P2 | MIT | +0.3 KB | URL state and props first |
 | TanStack Query 5.108 (tanstack.com/query) | Client polling, optimistic mutations | P2 | MIT | +9.4 KB | Server Components fetch by default; rarely needed |
@@ -99,9 +99,9 @@ Start from the brief, find the row, take the first option that covers it. Tiers 
 | Spline | No licence on npm and no published runtime terms found; heavy runtime. Use only if the client supplies a scene and accepts Spline's terms |
 | `lottie-react` | Prefer dotLottie |
 
-## shadcn in DevForge projects (tested on the template)
+## shadcn in DevForge projects (tested on a scratch Next.js app)
 - `shadcn init` rewrites `src/app/globals.css` with its own tokens, adds its own font (Geist) to `layout.tsx`, and adds `shadcn` itself as a runtime dependency. Run it only at project start, then restore the designer's tokens and fonts, and move `shadcn` to `devDependencies`.
-- The templates already have `src/components/ui/button.tsx`. `shadcn add dialog` would overwrite it. Always run `shadcn add <name> --dry-run` first and never accept an overwrite of a project file without reading `--diff`.
+- A project may already have `src/components/ui/button.tsx`. `shadcn add dialog` could overwrite it. Always run `shadcn add <name> --dry-run` first and never accept an overwrite of a project file without reading `--diff`.
 - `cn` (class-name merging) is shadcn's own package (`shadcn-ui/cn`); `class-variance-authority` and `tw-animate-css` arrive with init.
 - Restyle every added component with the project tokens. Unchanged shadcn defaults are a generic tell.
 

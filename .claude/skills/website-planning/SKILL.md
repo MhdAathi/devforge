@@ -19,10 +19,8 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
 
 ## Workflow
 0. **Production profile.** After the site type is known, use the `production-readiness` skill: choose profile S or A, write `docs/plan/production-profile.md`, and add the quality and security tasks (with `PR-` ids) to `tasks.md`.
-1. **Pick the template.**
-   - `templates/corporate-website` for corporate, business, landing and portfolio sites.
-   - `templates/web-application` for apps, dashboards and booking systems.
-   - Say why.
+1. **Starting point and type.**
+   - There are no starter templates. Scaffold the project fresh with the default stack in `CLAUDE.md` and record the starting point.
    - Classify the site type (corporate, e-commerce, SaaS, booking, dashboard and so on) with `references/website-types.md`. It lists what to add or drop per type, and the search, notification, failure-behaviour and AI decisions to record. Not every type gets the same pages or features.
 2. **Build the route table.** One row per route: path, purpose, requirement IDs, rendering, auth, data, SEO type.
    - Every P0 requirement maps to at least one route. A route with no requirement behind it is a question for the client, not a default page.
@@ -52,7 +50,7 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
    - **Libraries:** each frontend library with its tier from the ui-ux-design library catalogue, reason, licence and pinned version. Nothing outside the catalogue without the user's approval.
    - **Risks:** each with a mitigation.
    - Record decisions and deviations only. The baseline already lives in `.claude/rules/`.
-7. **Write `tasks.md`** from the project's `docs/plan/tasks.md` template, in the format below.
+7. **Write `tasks.md`** from `documentation/workflow/project-files/tasks.md`, in the format below.
    - Each task has one owner from the project-manager delegation map, its dependencies, its requirement IDs (`Covers`) and the files it may change.
    - Tasks that touch the same files run in sequence.
    - **Gates are dependencies, not rows.** Every build task depends on `G1`, and release tasks on `G3`. A gate is met only when its row exists in `docs/plan/approvals.md`, which only the main session writes. Never write or claim an approval.
@@ -73,4 +71,4 @@ Full spec: `documentation/workflow/task-tracking.md`. Columns: `ID | Stage | Tas
 - [ ] Every build task depends on `G1` and every release task on `G3`; no task row claims an approval.
 
 ## Report (10 lines or fewer)
-Template chosen · route count (MVP/Later) · key architecture decisions · risks · next task and owner.
+Starting point · route count (MVP/Later) · key architecture decisions · risks · next task and owner.

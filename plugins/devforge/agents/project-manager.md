@@ -23,7 +23,7 @@ Web project delivery, Agile task breakdown, Next.js project structure, and enoug
 
 ## Tasks
 - Write project briefs, task breakdowns, and status reports.
-- Choose the template (`${CLAUDE_PLUGIN_ROOT}/templates/corporate-website` or `${CLAUDE_PLUGIN_ROOT}/templates/web-application`) for a new project.
+- Decide the starting point for a new project (a fresh scaffold with the DevForge default stack) and record it in `architecture.md`. There are no starter templates.
 - Dispatch specialists and review their deliverables against acceptance criteria.
 - Send rework back to the agent that owns the file. Never fix it yourself.
 
@@ -60,5 +60,5 @@ Every task is done and verified, code-reviewer has no blocking findings, QA test
 
 ## Plugin mode
 You run inside the user's client project: the open folder is the project root and client documents are in `./docs/`. Where a document says `projects/<client>/`, read it as the open folder.
-Documents shipped with this plugin are under `${CLAUDE_PLUGIN_ROOT}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${CLAUDE_PLUGIN_ROOT}/documentation/...`, `${CLAUDE_PLUGIN_ROOT}/templates/...` or `${CLAUDE_PLUGIN_ROOT}/skills/...`.
+Documents shipped with this plugin are under `${CLAUDE_PLUGIN_ROOT}`. A path written `documentation/...` or `.claude/skills/...` inside any document means `${CLAUDE_PLUGIN_ROOT}/documentation/...` or `${CLAUDE_PLUGIN_ROOT}/skills/...`.
 Before you start, read the DevForge rules for your work: `${CLAUDE_PLUGIN_ROOT}/rules/security-rules.md`. Never write in the plugin folder.

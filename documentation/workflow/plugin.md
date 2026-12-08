@@ -10,20 +10,20 @@ Tested with Claude Code 2.1.332. Source of truth stays in DevForge; the plugin i
 | Agents | 7 | `devforge:project-manager`, `ui-ux-designer`, `frontend-developer`, `backend-developer`, `qa-engineer`, `code-reviewer`, `seo-specialist`. Same tools, models, skills and instructions as in DevForge |
 | Skills | 10 + `start` | the ten DevForge skills, unchanged apart from path rewrites (the pinned `copywriting` skill is byte-identical), plus `start`. `/devforge:deployment` is still user-triggered only (`disable-model-invocation: true`) |
 | Hook | 1 | `protect-records.sh` (PreToolUse on Write, Edit, NotebookEdit, Bash), registered by the plugin |
-| Documents | | rules, workflow, QA and deployment documents, and both templates, shipped read-only |
+| Documents | | rules, workflow, QA and deployment documents, and the starting project files, shipped read-only |
 
 ## How to use it
 1. Open the client folder (not DevForge) in VS Code and start Claude Code there.
-2. Run `/devforge:start`. It checks where you are, loads the rules, creates `docs/plan/approvals.md` and `tasks.md` from a template if missing (asks first), offers to merge the permission rules into `.claude/settings.json` (asks first), and reports the stage.
+2. Run `/devforge:start`. It checks where you are, loads the rules, creates `docs/plan/approvals.md`, `tasks.md` and `production-profile.md` from `project-files/` if missing (asks first), offers to merge the permission rules into `.claude/settings.json` (asks first), and reports the stage.
 3. Start planning with the `devforge:project-manager` agent.
 
 Where DevForge says `projects/<client>/`, the plugin means the open folder: client documents are in `./docs/`.
 
 ## How it is built
-`python3 -I documentation/workflow/build-plugin.py` regenerates `plugins/devforge/` from `.claude/agents`, `.claude/skills`, `.claude/rules`, `.claude/hooks`, `CLAUDE.md`, `.claude/settings.json`, `documentation/` (workflow, QA, deployment) and `templates/`. `--check` fails if the plugin is out of date; `check_workflow.py` runs it. Never edit generated files. Hand-written: `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/start/SKILL.md`, `README.md`.
+`python3 -I documentation/workflow/build-plugin.py` regenerates `plugins/devforge/` from `.claude/agents`, `.claude/skills`, `.claude/rules`, `.claude/hooks`, `CLAUDE.md`, `.claude/settings.json`, `documentation/` (workflow, QA, deployment). `--check` fails if the plugin is out of date; `check_workflow.py` runs it. Never edit generated files. Hand-written: `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/start/SKILL.md`, `README.md`.
 
-The build changes the copies in four ways, because a plugin runs where `documentation/` and `templates/` do not exist:
-1. `documentation/...` and `templates/...` in agent and skill bodies become `${CLAUDE_PLUGIN_ROOT}/...` (Claude Code substitutes it when it loads them).
+The build changes the copies in four ways, because a plugin runs where `documentation/` does not exist:
+1. `documentation/...` in agent and skill bodies become `${CLAUDE_PLUGIN_ROOT}/...` (Claude Code substitutes it when it loads them).
 2. `projects/<client>/docs/` becomes `docs/`, and the project manager's write scope no longer includes the shipped documents, so no agent is authorised to write into the plugin.
 3. The project manager's `Agent(...)` allowlist is namespaced (`devforge:ui-ux-designer`, and so on). Without this it could spawn nothing.
 4. Each agent gets a short "Plugin mode" note naming the rule files it must read, because a plugin cannot load `CLAUDE.md` or `.claude/rules/`.
@@ -50,7 +50,7 @@ Remove with `claude plugin uninstall devforge` and `claude plugin marketplace re
 | Control | In the DevForge repository | In the plugin |
 |---|---|---|
 | Permission rules (deny, ask, allow) | `.claude/settings.json` | **Not shipped.** Tested: a plugin-root `settings.json` with a deny rule was ignored. `/devforge:start` offers to merge `workflow/settings.permissions.json` into the client's `.claude/settings.json`. If the user declines, only the hook and the agents' instructions remain |
-| Reading plugin files from the client folder | n/a | Reads outside the open folder need permission and would prompt on every rule, document and template read. `start` also offers one read-only allow rule for the plugin folder |
+| Reading plugin files from the client folder | n/a | Reads outside the open folder need permission and would prompt on every rule and document read. `start` also offers one read-only allow rule for the plugin folder |
 | `CLAUDE.md` and `.claude/rules/` | loaded automatically | Not loaded (documented). `start` loads `workflow/devforge-workflow.md` and the three rule files, and every agent is told to read the ones for its work |
 | Agent frontmatter `hooks`, `permissionMode`, `mcpServers` | not used | Ignored by Claude Code for plugin agents. The DevForge agents use none of them |
 | Approval records | hook plus ask rule plus instructions | hook plus instructions. The ask rule needs the merged project settings |

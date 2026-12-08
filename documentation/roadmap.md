@@ -26,10 +26,10 @@ Updated 2026-12-01. Checked means done and verified. Commits on `origin/main`: `
 - [ ] Remaining tools (Graphify, Ponytail decision, Unslop, Headroom, Elephant-Goldfish, Agent Reach, Claude Code Setup, OmniRoute, Claude-Mem, Task Observer, Floorplan, Replica Skill): **paused by your instruction** until core DevForge work is done
 
 ## Stage 4: templates
-- [x] `templates/corporate-website/`: built with pinned versions and a lockfile. Lint, type-check and production build pass; `npm audit` 0 vulnerabilities (scratchpad copy). **Not yet run in a browser.**
+- [x] `templates/corporate-website/` (removed 2026-12-08, see below): built with pinned versions and a lockfile. Lint, type-check and production build pass; `npm audit` 0 vulnerabilities (scratchpad copy). **Not yet run in a browser.**
 - [ ] Corporate template: Playwright run (contact form, headers, 375/768/1280/1536 px, axe) and Lighthouse, on the first real project
 - [ ] ESLint 9.39.5 is flagged unsupported by npm; move to 10 once `eslint-config-next` supports it
-- [x] `templates/web-application/`: built with pinned versions and a lockfile. Supabase auth (optional), protected routes, RLS migration, Server Actions, validation, loading, error and empty states. Lint, type-check and production build pass (with no Supabase variables set), `npm audit` 0 vulnerabilities, migration syntax-checked. Independent read-only code review done: 1 blocker (open redirect) and 4 should-fix items fixed and re-verified; the same rate-limiter fix was applied to the corporate template.
+- [x] `templates/web-application/` (removed 2026-12-08, see below): built with pinned versions and a lockfile. Supabase auth (optional), protected routes, RLS migration, Server Actions, validation, loading, error and empty states. Lint, type-check and production build pass (with no Supabase variables set), `npm audit` 0 vulnerabilities, migration syntax-checked. Independent read-only code review done: 1 blocker (open redirect) and 4 should-fix items fixed and re-verified; the same rate-limiter fix was applied to the corporate template.
 - [ ] Web application template, still unverified: SQL migration never executed; auth flow never run against a real Supabase project or a browser; email-template setup untested. Launch gates are listed in its README (shared rate-limit store, nonce CSP if needed, SMTP, MFA decision).
 - [ ] Decide on Supabase CLI and Docker (local database testing); otherwise use a disposable cloud project
 
@@ -153,3 +153,7 @@ Committed and pushed after review. Details: [workflow/permissions-and-enforcemen
 
 ## Standing rules
 Stages 6 and 10 need your explicit approval. Deployment only through `/deployment`, preview first, production confirmed separately. No agent, hook or schedule may deploy.
+
+## Starter templates removed (2026-12-08)
+- [x] `templates/corporate-website/` and `templates/web-application/` deleted at the owner's request (they remain in git history before this commit). Each project is scaffolded fresh.
+- [x] The workflow scaffolding they carried moved to `documentation/workflow/project-files/`: `tasks.md`, `approvals.md`, `production-profile.md`, `docs-structure.md`, `project-CLAUDE.md`. Validators and the plugin build were updated.

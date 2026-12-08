@@ -8,7 +8,7 @@ How every client project uses Git and GitHub, from the first commit to a reviewe
 - Before the first commit:
   1. `git init -b main`
   2. `git check-ignore .env.local` must print the path, and `git ls-files | grep -E "(^|/)\.env($|\.)" | grep -v "\.env\.example$"` must print nothing.
-  3. `.gitignore` also ignores `.vercel`, `node_modules`, `.next` (the templates already do).
+  3. `.gitignore` also ignores `.vercel`, `node_modules`, `.next` (`create-next-app` ignores `.env*`, `node_modules` and `.next`; add `.vercel` yourself).
   4. Run the secret scan from `.claude/skills/deployment/references/go-live-checklist.md` (file names only).
   5. Add `.github/workflows/ci.yml` and `.github/pull_request_template.md` from [templates/](templates/) (checks only; they never deploy).
 - First commit on `main`; every later change goes through a branch and a pull request.

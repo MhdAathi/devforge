@@ -1,6 +1,6 @@
 # [Client] — Sitemap and structure
 
-**Template:** [corporate-website | web-application] · **Status:** Draft, awaiting stage 6 approval
+**Site type:** [corporate website | web application | other] · **Status:** Draft, awaiting stage 6 approval
 
 ## Route table
 | Path | Purpose | Covers | Rendering | Auth | Data | SEO type | Scope |

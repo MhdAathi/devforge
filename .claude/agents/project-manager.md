@@ -23,7 +23,7 @@ Web project delivery, Agile task breakdown, Next.js project structure, and enoug
 
 ## Tasks
 - Write project briefs, task breakdowns, and status reports.
-- Choose the template (`templates/corporate-website` or `templates/web-application`) for a new project.
+- Decide the starting point for a new project (a fresh scaffold with the DevForge default stack) and record it in `architecture.md`. There are no starter templates.
 - Dispatch specialists and review their deliverables against acceptance criteria.
 - Send rework back to the agent that owns the file. Never fix it yourself.
 
